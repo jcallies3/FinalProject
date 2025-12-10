@@ -27,69 +27,81 @@ do
 
         var config = configuration.Build();
 
-        Console.WriteLine("1) All products");
-        Console.WriteLine("2) Active products");
-        Console.WriteLine("3) Discontinued products");
+        Console.WriteLine("1) Show products");
+        Console.WriteLine("2) Find individual product");
         choice = Console.ReadLine();
 
-        if (choice == "1")
+        if(choice == "1")
         {
-            var db = new DataContext();
-            var active = db.Products.Where(p => p.Discontinued == false);
-            var discontinued = db.Products.Where(p => p.Discontinued);
+            Console.WriteLine("1) All products");
+            Console.WriteLine("2) Active products");
+            Console.WriteLine("3) Discontinued products");
+            choice = Console.ReadLine();
 
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"{active.Count() + discontinued.Count()} records returned");
-            Console.WriteLine("-- Active products --");
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            int count = 1;
-            foreach (var item in active)
+            if (choice == "1")
             {
-                Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
-                count++;
+                var db = new DataContext();
+                var active = db.Products.Where(p => p.Discontinued == false);
+                var discontinued = db.Products.Where(p => p.Discontinued);
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"{active.Count() + discontinued.Count()} records returned");
+                Console.WriteLine("-- Active products --");
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                int count = 1;
+                foreach (var item in active)
+                {
+                    Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
+                    count++;
+                }
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("-- Discontinued products --");
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                count = 1;
+                foreach (var item in discontinued)
+                {
+                    Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
+                    count++;
+                }
+                Console.ForegroundColor = ConsoleColor.White;
             }
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine("-- Discontinued products --");
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            count = 1;
-            foreach (var item in discontinued)
+            else if (choice == "2")
             {
-                Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
-                count++;
+                var db = new DataContext();
+                var active = db.Products.Where(p => p.Discontinued == false);
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"{active.Count()} records returned");
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                int count = 1;
+                foreach (var item in active)
+                {
+                    Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
+                    count++;
+                }
+                Console.ForegroundColor = ConsoleColor.White;
             }
-            Console.ForegroundColor = ConsoleColor.White;
+            else if (choice == "3")
+            {
+                var db = new DataContext();
+                var discontinued = db.Products.Where(p => p.Discontinued);
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"{discontinued.Count()} records returned");
+                Console.ForegroundColor = ConsoleColor.Magenta;
+                int count = 1;
+                foreach (var item in discontinued)
+                {
+                    Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
+                    count++;
+                }
+                Console.ForegroundColor = ConsoleColor.White;
+            }
         }
+       
         else if (choice == "2")
         {
-            var db = new DataContext();
-            var active = db.Products.Where(p => p.Discontinued == false);
-
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"{active.Count()} records returned");
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            int count = 1;
-            foreach (var item in active)
-            {
-                Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
-                count++;
-            }
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        else if (choice == "3")
-        {
-            var db = new DataContext();
-            var discontinued = db.Products.Where(p => p.Discontinued);
-
-            Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"{discontinued.Count()} records returned");
-            Console.ForegroundColor = ConsoleColor.Magenta;
-            int count = 1;
-            foreach (var item in discontinued)
-            {
-                Console.WriteLine($"{count}: {item.ProductName} ({item.ProductId})");
-                count++;
-            }
-            Console.ForegroundColor = ConsoleColor.White;
+            //TODO: Find individual product
         }
 
         
