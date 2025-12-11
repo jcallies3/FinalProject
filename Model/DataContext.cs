@@ -204,4 +204,10 @@ public partial class DataContext : DbContext
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+
+    public void AddProduct(Product product)
+  {
+    this.Products.Add(product);
+    this.SaveChanges();
+  }
 }
