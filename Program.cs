@@ -19,6 +19,8 @@ do
     Console.WriteLine("3) Edit product");
     string? choice = Console.ReadLine();
 
+    logger.Info("Option {choice} selected", choice);
+
     if (choice == "1")
     {
         //TODO: display all products
@@ -32,12 +34,16 @@ do
         Console.WriteLine("2) Find individual product");
         string? localChoice = Console.ReadLine();
 
+        logger.Info("Option {localChoice} selected", localChoice);
+
         if(localChoice == "1")
         {
             Console.WriteLine("1) All products");
             Console.WriteLine("2) Active products");
             Console.WriteLine("3) Discontinued products");
             localChoice = Console.ReadLine();
+
+            logger.Info("Option {localChoice} selected", localChoice);
 
             if (localChoice == "1")
             {
@@ -105,6 +111,8 @@ do
             //TODO: Find individual product
             Console.WriteLine("Enter product (name or ID): ");
             string? input = Console.ReadLine();
+
+            logger.Info("Product {input} selected for display", input);
 
             if (int.TryParse(input, out int numEntry))
             {
@@ -212,6 +220,7 @@ do
         }
 
         db.AddProduct(product);
+        logger.Info("{product.ProductName} ({product.ProductId}) successfully added to database", product.ProductName, product.ProductId);
     }
 
     else if (choice == "3")
@@ -219,6 +228,8 @@ do
         //TODO: edit product
         Console.WriteLine("Enter the ID of the product you'd like to edit: ");
         string? input = Console.ReadLine();
+
+        logger.Info("Product {input} selected for editing", input);
 
         if(int.TryParse(input, out int numInput))
         {
@@ -231,6 +242,10 @@ do
             {
                 productToEdit.ProductName = input;
             }
+            else
+            {
+                logger.Info("User skipped over field");
+            }
            
             Console.WriteLine("Enter the category the product falls under (enter to skip): ");
             input = Console.ReadLine();
@@ -239,6 +254,10 @@ do
                 productToEdit.Category = db.Categories.First(s => s.CategoryName == input);
                 productToEdit.CategoryId = productToEdit.Category.CategoryId;
             }
+            else
+            {
+                logger.Info("User skipped over field");
+            }
 
             Console.WriteLine("Enter the Supplier of the product (enter to skip): ");
             input = Console.ReadLine();
@@ -246,6 +265,10 @@ do
             {
                 productToEdit.Supplier = db.Suppliers.First(s => s.CompanyName == input);
                 productToEdit.SupplierId = productToEdit.Supplier.SupplierId;
+            }
+            else
+            {
+                logger.Info("User skipped over field");
             }
 
             Console.WriteLine("Enter the price of the product (decimal)(enter to skip): ");
@@ -262,6 +285,10 @@ do
                     productToEdit.UnitPrice = price;
                 }
             }
+            else
+            {
+                logger.Info("User skipped over field");
+            }
 
             Console.WriteLine("Is this product discontinued? (Y/N)(enter to skip)");
             string? response = Console.ReadLine();
@@ -276,12 +303,20 @@ do
                     productToEdit.Discontinued = false;
                 }
             }
+            else
+            {
+                logger.Info("User skipped over field");
+            }
 
             Console.WriteLine("Enter Quantity Per Unit (enter to skip): ");
             input = Console.ReadLine();
             if (!String.IsNullOrEmpty(input))
             {
                 productToEdit.QuantityPerUnit = input;
+            }
+            else
+            {
+                logger.Info("User skipped over field");
             }
 
             Console.WriteLine("Enter units in stock (enter to skip): ");
@@ -296,6 +331,10 @@ do
                 {
                     productToEdit.UnitsInStock = (short)0;
                 }
+            }
+            else
+            {
+                logger.Info("User skipped over field");
             }
             
 
@@ -312,6 +351,10 @@ do
                     productToEdit.UnitsOnOrder = (short)0;
                 }
             }
+            else
+            {
+                logger.Info("User skipped over field");
+            }
             
 
             Console.WriteLine("Enter the reorder level (enter to skip): ");
@@ -327,8 +370,13 @@ do
                     productToEdit.ReorderLevel = (short)0;
                 }
             }
+            else
+            {
+                logger.Info("User skipped over field");
+            }
             
             db.SaveChanges();
+            logger.Info("Product {productToEdit.ProductName} ({productToEdit.ProductId}) successfully edited in database", productToEdit.ProductName, productToEdit.ProductId);
         }
     }
 
