@@ -9,6 +9,7 @@ string path = Directory.GetCurrentDirectory() + "//nlog.config";
 // create instance of Logger
 var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassLogger();
 
+Console.Clear();
 logger.Info("Program started");
 
 do
@@ -142,10 +143,6 @@ do
         product.ProductName = Console.ReadLine()!;
 
         Console.WriteLine("Enter the category the product falls under: ");
-        foreach (var item in db.Categories)
-        {
-            Console.WriteLine(item.CategoryId + ") " + item.CategoryName);
-        }
         string? input = Console.ReadLine();
         product.Category = db.Categories.First(s => s.CategoryName == input);
         product.CategoryId = product.Category.CategoryId;
@@ -214,15 +211,125 @@ do
             product.ReorderLevel = (short)0;
         }
 
-        // var id = db.Products.Max(c => c.ProductId) + 1;
-        // product.ProductId = id;
-
         db.AddProduct(product);
     }
 
     else if (choice == "3")
     {
         //TODO: edit product
+        Console.WriteLine("Enter the ID of the product you'd like to edit: ");
+        string? input = Console.ReadLine();
+
+        if(int.TryParse(input, out int numInput))
+        {
+            var db = new DataContext();
+            var productToEdit = db.Products.First(p => p.ProductId == numInput);
+
+            Console.WriteLine("Enter Product Name (enter to skip):");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                productToEdit.ProductName = input;
+            }
+           
+            Console.WriteLine("Enter the category the product falls under (enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                productToEdit.Category = db.Categories.First(s => s.CategoryName == input);
+                productToEdit.CategoryId = productToEdit.Category.CategoryId;
+            }
+
+            Console.WriteLine("Enter the Supplier of the product (enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                productToEdit.Supplier = db.Suppliers.First(s => s.CompanyName == input);
+                productToEdit.SupplierId = productToEdit.Supplier.SupplierId;
+            }
+
+            Console.WriteLine("Enter the price of the product (decimal)(enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                if (Decimal.TryParse(input, out decimal decInput))
+                {
+                    productToEdit.UnitPrice = decInput;
+                }
+                else
+                {
+                    decimal price = 0.00M;
+                    productToEdit.UnitPrice = price;
+                }
+            }
+
+            Console.WriteLine("Is this product discontinued? (Y/N)(enter to skip)");
+            string? response = Console.ReadLine();
+            if (!String.IsNullOrEmpty(response))
+            {
+                if(response.ToUpper() == "Y")
+                {
+                    productToEdit.Discontinued = true;
+                }
+                else
+                {
+                    productToEdit.Discontinued = false;
+                }
+            }
+
+            Console.WriteLine("Enter Quantity Per Unit (enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                productToEdit.QuantityPerUnit = input;
+            }
+
+            Console.WriteLine("Enter units in stock (enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                if (short.TryParse(input, out short shortInput))
+                {
+                    productToEdit.UnitsInStock = shortInput;
+                }
+                else
+                {
+                    productToEdit.UnitsInStock = (short)0;
+                }
+            }
+            
+
+            Console.WriteLine("Enter units on order (enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                if (short.TryParse(input, out short shortInput))
+                {
+                    productToEdit.UnitsOnOrder = shortInput;
+                }
+                else
+                {
+                    productToEdit.UnitsOnOrder = (short)0;
+                }
+            }
+            
+
+            Console.WriteLine("Enter the reorder level (enter to skip): ");
+            input = Console.ReadLine();
+            if (!String.IsNullOrEmpty(input))
+            {
+                if (short.TryParse(input, out short shortInput))
+                {
+                    productToEdit.ReorderLevel = shortInput;
+                }
+                else
+                {
+                    productToEdit.ReorderLevel = (short)0;
+                }
+            }
+            
+            db.SaveChanges();
+        }
     }
 
     else if (String.IsNullOrEmpty(choice))
